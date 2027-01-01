@@ -58,6 +58,6 @@ export async function tweakTickRequester(ctx: Ctx): Promise<RequestFn> {
 export async function getProjects(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
 	const request = await tweakTickRequester(this);
 	// Follows nextCursor (CONTRACTS §11); at most 10 pages of 200.
-	const projects = await listProjects(request, { returnAll: true, maxPages: 10 });
+	const projects = await listProjects(request, { returnAll: true, maxPages: 10, hideArchived: true });
 	return projectOptions({ projects });
 }

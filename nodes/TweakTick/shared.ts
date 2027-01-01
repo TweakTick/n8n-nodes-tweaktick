@@ -157,6 +157,8 @@ export interface ListProjectsOptions {
 	limit?: number;
 	/** Safety cap on the number of requests (default: no cap). */
 	maxPages?: number;
+	/** Leave archived projects out (the Project dropdown). An older server ignores the parameter. */
+	hideArchived?: boolean;
 }
 
 /**
@@ -172,6 +174,7 @@ export async function listProjects(request: RequestFn, opts: ListProjectsOptions
 	let cursor: string | null = null;
 	for (let page = 0; page < maxPages && out.length < limit; page++) {
 		const qs: IDataObject = { limit: Math.min(PROJECTS_PAGE_SIZE, limit - out.length) };
+		if (opts.hideArchived) qs.archived = 'false';
 		if (cursor) qs.cursor = cursor;
 		const r = asObject(await request({ method: 'GET', path: '/projects', qs })) ?? {};
 		if (Array.isArray(r.projects)) out.push(...(r.projects as IDataObject[]));

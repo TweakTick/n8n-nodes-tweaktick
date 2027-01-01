@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 (1 Jan 2027)
+
+- The Project dropdown no longer lists archived projects. Project → Get Many still returns them.
+
 ## 0.4.1 (5 Nov 2026)
 
 - The default Base URL is now `https://app.tweaktick.com` (`https://tweaktick.com` still works). No behaviour change for existing credentials.

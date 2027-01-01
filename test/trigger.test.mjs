@@ -299,13 +299,13 @@ describe('TweakTickTrigger node', () => {
 		const options = await trigger.methods.loadOptions.getProjects.call(ctx);
 		assert.deepEqual(options, [{ name: 'Alpha', value: 'a' }, { name: 'Beta', value: 'b' }]);
 		assert.equal(ctx.calls[0].url, 'https://app.tweaktick.test/api/v2/projects');
-		assert.deepEqual(ctx.calls[0].qs, { limit: 200 });
+		assert.deepEqual(ctx.calls[0].qs, { limit: 200, archived: 'false' });
 	});
 
 	it('the dropdown follows nextCursor', async () => {
 		const ctx = fakeContext({ answers: [() => ({ projects: [{ id: 'b', name: 'B' }], nextCursor: 'c1' }), () => ({ projects: [{ id: 'a', name: 'A' }], nextCursor: null })] });
 		const options = await trigger.methods.loadOptions.getProjects.call(ctx);
 		assert.deepEqual(options.map((o) => o.value), ['a', 'b']);
-		assert.deepEqual(ctx.calls[1].qs, { limit: 200, cursor: 'c1' });
+		assert.deepEqual(ctx.calls[1].qs, { limit: 200, archived: 'false', cursor: 'c1' });
 	});
 });
